@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #08080a;
+  --panel: rgba(255, 255, 255, 0.08);
+  --panel-strong: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #fffaf5;
+  --muted: #b8b0aa;
+  --accent: #f97316;
+}
+
+html.light {
+  --bg: #fffaf4;
+  --panel: rgba(255, 255, 255, 0.76);
+  --panel-strong: rgba(255, 255, 255, 0.9);
+  --line: rgba(124, 45, 18, 0.18);
+  --text: #17110d;
+  --muted: #5f5047;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+html.light body {
+  background: #fffaf4;
+  color: var(--text);
+}
+
+html.light body::before {
+  filter: saturate(.85) brightness(1.2);
+  opacity: .42;
+  background:
+    linear-gradient(120deg, rgba(255, 250, 244, .9), rgba(255, 237, 213, .72)),
+    url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1800&q=80");
+  background-position: center;
+  background-size: cover;
+}
+
+html.light body::after {
+  background-image:
+    linear-gradient(rgba(124, 45, 18, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 45, 18, .055) 1px, transparent 1px),
+    radial-gradient(circle at var(--cursor-x, 50%) var(--cursor-y, 30%), rgba(249, 115, 22, .18), transparent 18rem);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  background:
+    linear-gradient(120deg, rgba(0, 0, 0, .82), rgba(8, 8, 10, .7)),
+    url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1800&q=80");
+  background-position: center;
+  background-size: cover;
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+    radial-gradient(circle at var(--cursor-x, 50%) var(--cursor-y, 30%), rgba(249, 115, 22, .18), transparent 18rem);
+  background-size: 44px 44px, 44px 44px, auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(249, 115, 22, .45);
+}
+
+.glass {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .24);
+  backdrop-filter: blur(22px);
+}
+
+.glass-strong {
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: var(--panel-strong);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, .34);
+  backdrop-filter: blur(30px);
+}
+
+html.light .glass,
+html.light .glass-strong {
+  border-color: rgba(124, 45, 18, .16);
+  box-shadow: 0 24px 80px rgba(124, 45, 18, .12);
+}
+
+html.light .text-white,
+html.light .text-zinc-100,
+html.light .text-zinc-200,
+html.light .text-zinc-300,
+html.light .text-zinc-400 {
+  color: #2c211b !important;
+}
+
+html.light .text-ember-100,
+html.light .text-ember-200,
+html.light .text-ember-300 {
+  color: #c2410c !important;
+}
+
+html.light .bg-white\/10,
+html.light .bg-white\/15,
+html.light .bg-white\/\[0\.08\],
+html.light .hover\:bg-white\/10:hover,
+html.light .hover\:bg-white\/\[0\.12\]:hover {
+  background-color: rgba(124, 45, 18, .08) !important;
+}
+
+html.light .bg-black\/40,
+html.light .bg-black\/70,
+html.light .bg-black\/\[0\.35\],
+html.light .bg-black\/\[0\.45\] {
+  background-color: rgba(255, 255, 255, .72) !important;
+}
+
+html.light input,
+html.light textarea,
+html.light select {
+  color: #17110d;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #7a6256;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.orange-ring {
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, .32), 0 0 44px rgba(249, 115, 22, .22);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floaty {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulseWave {
+  0%, 100% {
+    height: 26%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+.animate-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+.wave-bar {
+  animation: pulseWave 1.2s ease-in-out infinite;
+}
